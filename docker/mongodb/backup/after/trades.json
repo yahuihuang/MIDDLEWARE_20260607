@@ -1,0 +1,1 @@
+[{"_id":{"$oid":"6a250bdd2bcbdd5fd59df8b0"},"tradeNo":"T000001","orderNo":"O202606070001","stockNo":"2330","price":1048,"qty":10,"tradeTime":{"$date":"2026-06-07T06:12:45.833Z"}},{"_id":{"$oid":"6a251b1e4631eb27eba8713c"},"stockNo":"1101","stockName":"Taishin","price":10.45,"volume":2200000}]

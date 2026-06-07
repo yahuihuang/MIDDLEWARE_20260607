@@ -1,0 +1,373 @@
+#docker stop mongodb
+#docker start mongodb
+#docker rm -f mongodb
+
+docker pull mongo:latest
+
+cd D:\MyWork\docker\mongodb
+D:
+docker run -d --name mongodb   -p 27017:27017   -v mongo_data:/data/db   -e MONGO_INITDB_ROOT_USERNAME=admin   -e MONGO_INITDB_ROOT_PASSWORD=123456   mongo:latest
+  
+docker ps
+docker exec -it mongodb mongosh -u admin -p 123456
+=====================================
+==
+1. MongoDB Compass（官方推薦）
+
+最適合初學者與日常管理。
+
+功能：
+
+✅ 瀏覽 Database / Collection
+✅ 新增、修改、刪除文件（Document）
+✅ JSON 編輯
+✅ Aggregation Pipeline 視覺化
+✅ Index 管理
+✅ Explain Plan
+✅ Schema Analysis
+✅ 匯入 / 匯出 JSON、CSV
+
+官方下載：
+
+MongoDB Compass 官方下載
+
+===
+
+mongodb://admin:123456@localhost:27017/?authSource=admin
+Username：admin
+Password：123456
+
+docker run -d --name mongodb -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=123456 -v mongo_data:/data/db 
+mongo
+
+
+=====================================
+show dbs
+use testdb
+db.users.insertOne({name:"Grace", age:30})
+db.users.find()
+
+1.建置測試資料
+docker exec -it mongodb mongosh -u admin -p 123456
+use stockdb
+
+2.建立 users
+db.users.insertMany([
+{
+    userId:1001,
+    name:"Grace",
+    gender:"F",
+    email:"grace@test.com",
+    vip:true,
+    createTime:new Date()
+},
+{
+    userId:1002,
+    name:"David",
+    gender:"M",
+    email:"david@test.com",
+    vip:false,
+    createTime:new Date()
+},
+{
+    userId:1003,
+    name:"Amy",
+    gender:"F",
+    email:"amy@test.com",
+    vip:true,
+    createTime:new Date()
+}
+])
+
+3.查詢
+db.users.find().pretty()
+
+建立 accounts
+db.accounts.insertMany([
+{
+    account:"A000001",
+    name:"Grace",
+    balance:550000,
+    risk:"B",
+    status:"ACTIVE"
+},
+{
+    account:"A000002",
+    name:"David",
+    balance:1200000,
+    risk:"A",
+    status:"ACTIVE"
+},
+{
+    account:"A000003",
+    name:"Amy",
+    balance:88000,
+    risk:"C",
+    status:"LOCK"
+}
+])
+
+db.accounts.find().pretty()
+
+建立 stocks
+db.stocks.insertMany([
+{
+    stockNo:"2330",
+    stockName:"TSMC",
+    price:1050,
+    volume:850000
+},
+{
+    stockNo:"2887",
+    stockName:"Taishin",
+    price:18.45,
+    volume:5200000
+},
+{
+    stockNo:"2317",
+    stockName:"Foxconn",
+    price:172,
+    volume:1200000
+},
+{
+    stockNo:"2454",
+    stockName:"MediaTek",
+    price:1480,
+    volume:650000
+}
+])
+
+建立 orders
+db.orders.insertMany([
+{
+    orderNo:"O202606070001",
+    account:"A000001",
+    stockNo:"2330",
+    side:"BUY",
+    price:1048,
+    qty:10,
+    status:"MATCH"
+},
+{
+    orderNo:"O202606070002",
+    account:"A000002",
+    stockNo:"2887",
+    side:"SELL",
+    price:18.5,
+    qty:5000,
+    status:"NEW"
+},
+{
+    orderNo:"O202606070003",
+    account:"A000003",
+    stockNo:"2317",
+    side:"BUY",
+    price:170,
+    qty:100,
+    status:"CANCEL"
+}
+])
+
+建立 trades
+db.trades.insertMany([
+{
+    tradeNo:"T000001",
+    orderNo:"O202606070001",
+    stockNo:"2330",
+    price:1048,
+    qty:10,
+    tradeTime:new Date()
+},
+{
+    tradeNo:"T000002",
+    orderNo:"O202606070002",
+    stockNo:"2887",
+    price:18.5,
+    qty:2000,
+    tradeTime:new Date()
+}
+])
+
+
+show collections
+db.stocks.find().pretty()
+db.stocks.find({stockNo:"2330"}).pretty()
+db.users.find({vip:true})
+db.accounts.find({
+    balance:{
+        $gt:500000
+    }
+})
+db.orders.find({
+    side:"BUY"
+})
+db.orders.find({
+    status:"MATCH"
+})
+db.stocks.find().sort({
+    price:-1
+})
+
+==
+db.accounts.createIndex({
+    account:1
+})
+
+db.orders.createIndex({
+    orderNo:1
+})
+
+db.stocks.createIndex({
+    stockNo:1
+})
+
+db.trades.createIndex({
+    tradeNo:1
+})
+
+db.accounts.getIndexes()
+
+=================
+備份
+.\backup_mongodb.ps1
+
+docker exec mongodb mongodump --username admin --password 123456 --authenticationDatabase admin --db stockdb --out D:\MyWork\docker\mongodb\backup\stockdb_backup
+docker cp "mongodb:/D:\MyWork\docker\mongodb\backup\stockdb_backup" "D:\MyWork\docker\mongodb\backup\stockdb_backup"
+
+docker exec mongodb rm -rf /tmp/stockdb_backup
+docker exec mongodb mongodump `
+  --username admin `
+  --password 123456 `
+  --authenticationDatabase admin `
+  --db stockdb `
+  --out /tmp/stockdb_backup
+docker cp mongodb:/tmp/stockdb_backup D:\MyWork\docker\mongodb\backup\
+
+docker exec mongodb mongoexport `
+  --username admin `
+  --password 123456 `
+  --authenticationDatabase admin `
+  --db stockdb `
+  --jsonArray `
+  --out /tmp/stockdb.json
+docker cp mongodb:/tmp/stockdb.json D:\MyWork\docker\mongodb\backup\before
+
+===
+異動部份資料後再彙出
+docker exec -it mongodb mongosh -u admin -p 123456 --authenticationDatabase admin
+use stockdb
+db.stocks.updateOne(
+  { stockNo: "2330" },
+  { $set: { price: 1100, volume: 999999, updateTime: new Date() } }
+)
+db.accounts.updateOne(
+  { account: "A000001" },
+  { $set: { balance: 600000, risk: "A", updateTime: new Date() } }
+)
+db.orders.insertOne({
+  orderNo: "O202606070099",
+  account: "A000001",
+  stockNo: "2887",
+  side: "BUY",
+  price: 18.8,
+  qty: 3000,
+  status: "NEW",
+  createTime: new Date()
+})
+db.trades.deleteOne({
+  tradeNo: "T000002"
+})
+
+3. 異動後再匯出
+docker exec mongodb rm -rf /tmp/stockdb_after
+docker exec mongodb mongoexport `
+  --username admin `
+  --password 123456 `
+  --authenticationDatabase admin `
+  --db stockdb `
+  --collection stocks `
+  --jsonArray `
+  --out /tmp/stocks_after.json
+docker cp mongodb:/tmp/stocks_after.json D:\MyWork\docker\mongodb\backup\
+
+==
+$DB="stockdb"
+$USER="admin"
+$PASS="123456"
+$AUTHDB="admin"
+$CONTAINER="mongodb"
+$OUTDIR="D:\MyWork\docker\mongodb\backup\before"
+
+New-Item -ItemType Directory -Force -Path $OUTDIR | Out-Null
+
+$collections = docker exec $CONTAINER mongosh `
+  -u $USER `
+  -p $PASS `
+  --authenticationDatabase $AUTHDB `
+  --quiet `
+  --eval "db.getSiblingDB('$DB').getCollectionNames().join('\n')"
+
+docker exec $CONTAINER rm -rf /tmp/mongo_export_before
+docker exec $CONTAINER mkdir -p /tmp/mongo_export_before
+
+foreach ($col in $collections) {
+    if ($col.Trim() -ne "") {
+        Write-Host "Export collection: $col"
+
+        docker exec $CONTAINER mongoexport `
+          --username $USER `
+          --password $PASS `
+          --authenticationDatabase $AUTHDB `
+          --db $DB `
+          --collection $col `
+          --jsonArray `
+          --out "/tmp/mongo_export_before/$col.json"
+    }
+}
+
+docker cp "${CONTAINER}:/tmp/mongo_export_before/." $OUTDIR
+
+Write-Host "Export completed to $OUTDIR"
+==
+$DB="stockdb"
+$USER="admin"
+$PASS="123456"
+$AUTHDB="admin"
+$CONTAINER="mongodb"
+$OUTDIR="D:\MyWork\docker\mongodb\backup\after"
+
+New-Item -ItemType Directory -Force -Path $OUTDIR | Out-Null
+
+$collections = docker exec $CONTAINER mongosh `
+  -u $USER `
+  -p $PASS `
+  --authenticationDatabase $AUTHDB `
+  --quiet `
+  --eval "db.getSiblingDB('$DB').getCollectionNames().join('\n')"
+
+docker exec $CONTAINER rm -rf /tmp/mongo_export_after
+docker exec $CONTAINER mkdir -p /tmp/mongo_export_after
+
+foreach ($col in $collections) {
+    if ($col.Trim() -ne "") {
+        Write-Host "Export collection: $col"
+
+        docker exec $CONTAINER mongoexport `
+          --username $USER `
+          --password $PASS `
+          --authenticationDatabase $AUTHDB `
+          --db $DB `
+          --collection $col `
+          --jsonArray `
+          --out "/tmp/mongo_export_after/$col.json"
+    }
+}
+
+docker cp "${CONTAINER}:/tmp/mongo_export_after/." $OUTDIR
+
+Write-Host "Export completed to $OUTDIR"
+==
+
+cd D:\MyWork\docker\mongodb
+python mongo_diff.py
+

@@ -1,0 +1,51 @@
+﻿[變更] account:100001
+Before: {"value":["name","王小明","balance","999999","risk","A"],"type":"hash"}
+After : {"value":["name","王大明","balance","1200000","risk","A"],"type":"hash"}
+
+[刪除] account:100002
+Before: {"value":["name","陳大華","balance","550000","risk","B"],"type":"hash"}
+After : <Not Exists>
+
+[新增] account:100003
+Before: <Not Exists>
+After : {"value":["name","李大仁","balance","880000","risk","C"],"type":"hash"}
+
+[刪除] market:status
+Before: {"value":"CLOSE","type":"string"}
+After : <Not Exists>
+
+[新增] stock:0050
+Before: <Not Exists>
+After : {"value":["price","182","volume","150000"],"type":"hash"}
+
+[變更] stock:2330
+Before: {"value":["volume","35000","price","2330"],"type":"hash"}
+After : {"value":["volume","50000","price","2330"],"type":"hash"}
+
+[刪除] stock:2887
+Before: {"value":["price","25","volume","850000"],"type":"hash"}
+After : <Not Exists>
+
+[變更] system:status
+Before: {"value":"MAINTENANCE","type":"string"}
+After : {"value":"RUNNING","type":"string"}
+
+[新增] system:version
+Before: <Not Exists>
+After : {"value":"2.0.0","type":"string"}
+
+[變更] tradequeue
+Before: {"value":"\\","type":"list"}
+After : {"value":["\\","{\"orderNo\":\"A000004\",\"stock\":\"2887\",\"qty\":2000}"],"type":"list"}
+
+[新增] tradequeue2
+Before: <Not Exists>
+After : {"value":"{\"orderNo\":\"A000003\",\"stock\":\"0050\",\"price\":182,\"qty\":1000}","type":"list"}
+
+[刪除] user:1001:name
+Before: {"value":"Grace","type":"string"}
+After : <Not Exists>
+
+[新增] user:1003:name
+Before: <Not Exists>
+After : {"value":"張小美","type":"string"}

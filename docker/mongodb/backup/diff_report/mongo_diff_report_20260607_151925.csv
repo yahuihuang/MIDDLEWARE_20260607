@@ -1,0 +1,3 @@
+﻿collection,key,diff_type,field,before,after
+stocks,1101,新增,,,"{""stockNo"": ""1101"", ""stockName"": ""1101name"", ""price"": 10.45, ""volume"": 1200000}"
+stocks,2887,修改,price,18.45,20.45

@@ -1,0 +1,58 @@
+﻿{
+    "user:1001:name":  {
+                           "value":  "Grace",
+                           "type":  "string"
+                       },
+    "account:100002":  {
+                           "value":  [
+                                         "name",
+                                         "陳大華",
+                                         "balance",
+                                         "550000",
+                                         "risk",
+                                         "B"
+                                     ],
+                           "type":  "hash"
+                       },
+    "stock:2887":  {
+                       "value":  [
+                                     "price",
+                                     "25",
+                                     "volume",
+                                     "850000"
+                                 ],
+                       "type":  "hash"
+                   },
+    "system:status":  {
+                          "value":  "MAINTENANCE",
+                          "type":  "string"
+                      },
+    "stock:2330":  {
+                       "value":  [
+                                     "volume",
+                                     "35000",
+                                     "price",
+                                     "2330"
+                                 ],
+                       "type":  "hash"
+                   },
+    "tradequeue":  {
+                       "value":  "\\",
+                       "type":  "list"
+                   },
+    "market:status":  {
+                          "value":  "CLOSE",
+                          "type":  "string"
+                      },
+    "account:100001":  {
+                           "value":  [
+                                         "name",
+                                         "王小明",
+                                         "balance",
+                                         "999999",
+                                         "risk",
+                                         "A"
+                                     ],
+                           "type":  "hash"
+                       }
+}

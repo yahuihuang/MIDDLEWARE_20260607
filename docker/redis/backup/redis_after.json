@@ -1,0 +1,65 @@
+﻿{
+    "tradequeue2":  {
+                        "value":  "{\"orderNo\":\"A000003\",\"stock\":\"0050\",\"price\":182,\"qty\":1000}",
+                        "type":  "list"
+                    },
+    "system:version":  {
+                           "value":  "2.0.0",
+                           "type":  "string"
+                       },
+    "system:status":  {
+                          "value":  "RUNNING",
+                          "type":  "string"
+                      },
+    "user:1003:name":  {
+                           "value":  "張小美",
+                           "type":  "string"
+                       },
+    "stock:2330":  {
+                       "value":  [
+                                     "volume",
+                                     "50000",
+                                     "price",
+                                     "2330"
+                                 ],
+                       "type":  "hash"
+                   },
+    "tradequeue":  {
+                       "value":  [
+                                     "\\",
+                                     "{\"orderNo\":\"A000004\",\"stock\":\"2887\",\"qty\":2000}"
+                                 ],
+                       "type":  "list"
+                   },
+    "account:100003":  {
+                           "value":  [
+                                         "name",
+                                         "李大仁",
+                                         "balance",
+                                         "880000",
+                                         "risk",
+                                         "C"
+                                     ],
+                           "type":  "hash"
+                       },
+    "stock:0050":  {
+                       "value":  [
+                                     "price",
+                                     "182",
+                                     "volume",
+                                     "150000"
+                                 ],
+                       "type":  "hash"
+                   },
+    "account:100001":  {
+                           "value":  [
+                                         "name",
+                                         "王大明",
+                                         "balance",
+                                         "1200000",
+                                         "risk",
+                                         "A"
+                                     ],
+                           "type":  "hash"
+                       }
+}
